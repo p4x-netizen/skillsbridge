@@ -177,7 +177,7 @@ app.get('/categories', (req,res)=>{
 
 app.post('/skills', upload.single('image'), (req,res)=>{
     const image = req.file ? req.file.filename : null;
-    const sql = "INSERT INTO skills(`user_id`,`category_id`,`title`,`description`,`image`,`contact_phone`,`contact_email`,`location`,`status`)VALUES(?,?,?,?,?,?,?,?,?)"
+    const sql = "INSERT INTO skills(`user_id`,`category_id`,`title`,`description`,`image`,`contact_phone`,`contact_email`,`location`,`status`,`skill_id`)VALUES(?,?,?,?,?,?,?,?,?,?)"
     const values = [
         req.body.user_id,
         req.body.category_id,
@@ -188,6 +188,7 @@ app.post('/skills', upload.single('image'), (req,res)=>{
         req.body.email,
         req.body.location,
         req.body.status,
+        ''
     ]
     db.query(sql, values, (err,data)=>{
         if(err){
