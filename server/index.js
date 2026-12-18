@@ -92,7 +92,8 @@ app.post('/register', upload.single('image'), async (req,res)=>{
         req.body.email,
         hashedPassword,
         req.body.phone,
-        image
+        image,
+        ''
     ]
     db.query(sql, [values], (err,data)=>{
         if(err){
