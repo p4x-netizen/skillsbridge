@@ -85,7 +85,7 @@ app.post('/logout', (req,res)=>{
 })
 app.post('/register', upload.single('image'), async (req,res)=>{
     const image = req.file.filename
-    const sql = "INSERT INTO users(`name`,`email`,`password`,`phone`,`profile_image`) VALUES(?)";
+    const sql = "INSERT INTO users(`name`,`email`,`password`,`phone`,`profile_image`,`description`) VALUES(?)";
     const hashedPassword = await bcrypt.hash(req.body.password, 10)
     const values = [
         req.body.name,
