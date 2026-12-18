@@ -19,15 +19,11 @@ const Explore = () => {
   const navigate = useNavigate();
  
   useEffect(()=>{
-    axios.get("https://skillsbridge-backend-pysy.onrender.com/")
-    .then((res: any)=>{
-      if(res.data.valid){
-        setName(res.data.name);
-      }
-      else(
-        navigate('/login')
-      )
-    })
+    const isLoggedIn = localStorage.getItem('userID')
+    if(!isLoggedIn){
+      navigate('/login')
+    }
+    
   },[navigate])
   const isLoggedIn = localStorage.getItem('userID')
 useEffect(()=>{
