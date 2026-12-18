@@ -11,7 +11,7 @@ const View = () => {
     const {id} = useParams();
     const [data, setData] = useState<any>([]);
     useEffect(()=>{
-        axios.get('http://localhost:8080/details/' +id)
+        axios.get('https://skillsbridge-backend-pysy.onrender.com/details/' +id)
         .then((res: any)=>{
             setData(res.data)
         })
@@ -32,7 +32,7 @@ const View = () => {
                             animate={{filter: "blur(0px)"}}
                             transition={{duration: 1}}
                             >
-                                <img src={`http://localhost:8080/uploads/${detail.image}`} alt=""  className='lg:w-180 lg:h-120 rounded-2xl lg:ml-0 w-100 ml-5'/>
+                                <img src={`https://skillsbridge-backend-pysy.onrender.com/uploads/${detail.image}`} alt=""  className='lg:w-180 lg:h-120 rounded-2xl lg:ml-0 w-100 ml-5'/>
                             </motion.div>
                             <motion.div>
                                 <div className='flex mt-5'>

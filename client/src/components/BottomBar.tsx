@@ -11,14 +11,14 @@ const BottomBar = ():JSX.Element => {
     const navigate = useNavigate();
     const isLoggedIn = localStorage.getItem('userID');
  useEffect(()=>{
-  axios.get('http://localhost:8080/person/' +isLoggedIn)
+  axios.get('https://skillsbridge-backend-pysy.onrender.com/person/' +isLoggedIn)
   .then((res: any)=>{
     setUser(res.data)
   })
   .catch((err: any)=>console.log(err))
 })
 const handleLogOut = ()=>{
-    axios.post('http://localhost:8080/logout')
+    axios.post('https://skillsbridge-backend-pysy.onrender.com/logout')
     .then((res: any)=>{
         navigate('/login')
     })

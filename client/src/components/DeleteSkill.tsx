@@ -5,7 +5,7 @@ import { useNavigate, useParams } from 'react-router-dom'
 const DeleteSkill = () => {
     const {id} = useParams();
     const navigate = useNavigate();
-    axios.delete(`http://localhost:8080/deleteskill/${id}`)
+    axios.delete(`https://skillsbridge-backend-pysy.onrender.com/deleteskill/${id}`)
     .then((res: any)=>{
         navigate('/explore')
     })

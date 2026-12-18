@@ -54,14 +54,14 @@ const Post = () => {
     formData.append('location', values.location)
     formData.append('status', values.status)
 
-    axios.post('http://localhost:8080/skills', formData)
+    axios.post('https://skillsbridge-backend-pysy.onrender.com/skills', formData)
     .then((res: any)=>{
       navigate('/explore')
     })
     .catch((err: any)=>console.log(err))
   }
   useEffect(()=>{
-    axios.get('http://localhost:8080/categories')
+    axios.get('https://skillsbridge-backend-pysy.onrender.com/categories')
     .then((res: any)=>{
         setCategories(res.data)
     })
@@ -69,7 +69,7 @@ const Post = () => {
   })
 const isLoggedIn = localStorage.getItem('userID');
  useEffect(()=>{
-  axios.get('http://localhost:8080/person/' +isLoggedIn)
+  axios.get('https://skillsbridge-backend-pysy.onrender.com/person/' +isLoggedIn)
   .then((res: any)=>{
     setPerson(res.data[0])
   })

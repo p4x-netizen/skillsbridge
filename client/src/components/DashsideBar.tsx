@@ -11,14 +11,14 @@ const DashsideBar = ():JSX.Element => {
     const navigate = useNavigate();
     const isLoggedIn = localStorage.getItem('userID');
  useEffect(()=>{
-  axios.get('http://localhost:8080/person/' +isLoggedIn)
+  axios.get('https://skillsbridge-backend-pysy.onrender.com/person/' +isLoggedIn)
   .then((res: any)=>{
     setUser(res.data)
   })
   .catch((err: any)=>console.log(err))
 })
 const handleLogOut = ()=>{
-    axios.post('http://localhost:8080/logout')
+    axios.post('https://skillsbridge-backend-pysy.onrender.com/logout')
     .then((res: any)=>{
         navigate('/login')
     })
@@ -45,7 +45,7 @@ const handleLogOut = ()=>{
             user.map((user)=>(
                 <div key={user.id} className='flex items-center justify-between mt-5'>
                 <h1>{user.name}</h1>
-                <img src={`http://localhost:8080/uploads/${user.profile_image}`} alt="" className='w-11 h-11 rounded-full'/>
+                <img src={`https://skillsbridge-backend-pysy.onrender.com/uploads/${user.profile_image}`} alt="" className='w-11 h-11 rounded-full'/>
                 </div>
             ))
         }

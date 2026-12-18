@@ -68,14 +68,14 @@ const EditPost = () => {
 
     console.log("sending", values)
 
-    axios.put(`http://localhost:8080/edit/${id}`, formData)
+    axios.put(`https://skillsbridge-backend-pysy.onrender.com/edit/${id}`, formData)
     .then((res: any)=>{
       navigate('/explore')
     })
     .catch((err: any)=>console.log(err))
   }
   useEffect(()=>{
-    axios.get('http://localhost:8080/details/' +id)
+    axios.get('https://skillsbridge-backend-pysy.onrender.com/details/' +id)
     .then((res: any)=>{   
       const data = res.data[0]
       setValues({
@@ -94,7 +94,7 @@ const EditPost = () => {
   },[id])
 
     useEffect(()=>{
-    axios.get('http://localhost:8080/categories')
+    axios.get('https://skillsbridge-backend-pysy.onrender.com/categories')
     .then((res: any)=>{
         setCategories(res.data)
     })
@@ -102,7 +102,7 @@ const EditPost = () => {
   })
 const isLoggedIn = localStorage.getItem('userID');
  useEffect(()=>{
-  axios.get('http://localhost:8080/person/' +isLoggedIn)
+  axios.get('https://skillsbridge-backend-pysy.onrender.com/person/' +isLoggedIn)
   .then((res: any)=>{
     setPerson(res.data[0])
   })

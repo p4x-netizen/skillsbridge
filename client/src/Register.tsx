@@ -36,14 +36,14 @@ const Register = ():JSX.Element => {
     if(values.image){
        formData.append('image', values.image)
     }
-    axios.post('http://localhost:8080/register', formData)
+    axios.post('https://skillsbridge-backend-pysy.onrender.com/register', formData)
     .then((res: any)=>{
       navigate('/login')
     })
     .catch((err: any)=>console.log(err))
   }
     useEffect(()=>{
-    axios.get("http://localhost:8080/")
+    axios.get("https://skillsbridge-backend-pysy.onrender.com/")
     .then((res: any)=>{
       if(res.data.valid){
         setName(name);

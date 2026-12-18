@@ -33,7 +33,7 @@ const EditProfile =() => {
        formData.append('image', values.image)
     }
 
-    axios.put(`http://localhost:8080/editprofile/${id}`, formData)
+    axios.put(`https://skillsbridge-backend-pysy.onrender.com/editprofile/${id}`, formData)
     .then((res: any)=>{
         navigate('/explore')
     })
@@ -41,7 +41,7 @@ const EditProfile =() => {
 
     }
     useEffect(()=>{
-     axios.get('http://localhost:8080/person/' +id)
+     axios.get('https://skillsbridge-backend-pysy.onrender.com/person/' +id)
   .then((res: any)=>{
     const data = res.data[0]
     setValues({

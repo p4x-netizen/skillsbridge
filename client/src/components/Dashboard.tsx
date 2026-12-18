@@ -23,14 +23,14 @@ const Dashboard = () => {
     const navigate = useNavigate();
 const isLoggedIn = localStorage.getItem('userID');
  useEffect(()=>{
-  axios.get('http://localhost:8080/person/' +isLoggedIn)
+  axios.get('https://skillsbridge-backend-pysy.onrender.com/person/' +isLoggedIn)
   .then((res: any)=>{
     setPerson(res.data)
   })
   .catch((err: any)=>console.log(err))
 })
       useEffect(()=>{
-    axios.get("http://localhost:8080/")
+    axios.get("https://skillsbridge-backend-pysy.onrender.com/")
     .then((res: any)=>{
       if(res.data.valid){
         setName(res.data.name);
@@ -39,7 +39,7 @@ const isLoggedIn = localStorage.getItem('userID');
   },[navigate])
   
   useEffect(()=>{
-    axios.get('http://localhost:8080/users/' +id)
+    axios.get('https://skillsbridge-backend-pysy.onrender.com/users/' +id)
     .then((res: any)=>{
       setUser(res.data)
     })
@@ -47,7 +47,7 @@ const isLoggedIn = localStorage.getItem('userID');
   },[id])
 
   useEffect(()=>{
-    axios.get('http://localhost:8080/myskills/' +id)
+    axios.get('https://skillsbridge-backend-pysy.onrender.com/myskills/' +id)
     .then((res: any)=>{
       console.log(res.data)
       setSkills(res.data)
@@ -93,7 +93,7 @@ const isLoggedIn = localStorage.getItem('userID');
       <div className="lg:block sm:hidden hidden">
         {
           person.map((person)=>(
-            <img src={`http://localhost:8080/uploads/${person.profile_image}`} alt="" key={person.id} className='w-11 h-11 rounded-full'/>
+            <img src={`https://skillsbridge-backend-pysy.onrender.com/uploads/${person.profile_image}`} alt="" key={person.id} className='w-11 h-11 rounded-full'/>
           ))
         }
       </div>
@@ -149,7 +149,7 @@ const isLoggedIn = localStorage.getItem('userID');
                    skills.map((skill: any)=>(
             
                   <div className="grid lg:grid-cols-2 grid-cols-1 lg:gap-0 mt-4">
-                    <motion.img src={`http://localhost:8080/uploads/${skill.image}`} alt="" width={450} height={450} className="rounded-xl  lg:ml-0 w-100 ml-5"
+                    <motion.img src={`https://skillsbridge-backend-pysy.onrender.com/uploads/${skill.image}`} alt="" width={450} height={450} className="rounded-xl  lg:ml-0 w-100 ml-5"
                              initial={{filter: "blur(12px)"}}
                             animate={{filter: "blur(0px)"}}
                             transition={{duration: 1}}

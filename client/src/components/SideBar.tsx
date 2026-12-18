@@ -17,7 +17,7 @@ const SideBar = ():JSX.Element => {
     const navigate = useNavigate();
     const {id} = useParams();
     useEffect(()=>{
-        axios.get('http://localhost:8080/categories')
+        axios.get('https://skillsbridge-backend-pysy.onrender.com/categories')
         .then((res: any)=>{
             setData(res.data)
         })
@@ -25,14 +25,14 @@ const SideBar = ():JSX.Element => {
 
     },[])
      const handleLogout = ()=>{
-    axios.post('http://localhost:8080/logout')
+    axios.post('https://skillsbridge-backend-pysy.onrender.com/logout')
     .then((res: any)=>{
       navigate('/login')
     })
     .catch((err: any)=>console.log(err))
   }
    useEffect(()=>{
-    axios.get('http://localhost:8080/users/' +id)
+    axios.get('https://skillsbridge-backend-pysy.onrender.com/users/' +id)
     .then((res: any)=>{
       console.log("API RESPONSE:", res.data)
       setDash(res.data)

@@ -20,7 +20,7 @@ const Login = () => {
   }
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>)=>{
     e.preventDefault();
-    axios.post("http://localhost:8080/login", values)
+    axios.post("https://skillsbridge-backend-pysy.onrender.com/login", values)
     .then((res: any)=>{
       if(res.data.status === "Success"){
         localStorage.setItem('userID', res.data.id);
@@ -34,14 +34,14 @@ const Login = () => {
   }
   const isLoggedIn = localStorage.getItem('userID');
   useEffect(()=>{
-  axios.get('http://localhost:8080/person/' +isLoggedIn)
+  axios.get('https://skillsbridge-backend-pysy.onrender.com/person/' +isLoggedIn)
   .then((res: any)=>{
     setUser(res.data[0])
   })
   .catch((err: any)=>console.log(err))
 })
   useEffect(()=>{
-    axios.get("http://localhost:8080/")
+    axios.get("https://skillsbridge-backend-pysy.onrender.com/")
     .then((res: any)=>{
       if(res.data.valid){
         setName(res.data.name);

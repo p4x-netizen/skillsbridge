@@ -19,7 +19,7 @@ const Explore = () => {
   const navigate = useNavigate();
  
   useEffect(()=>{
-    axios.get("http://localhost:8080/")
+    axios.get("https://skillsbridge-backend-pysy.onrender.com/")
     .then((res: any)=>{
       if(res.data.valid){
         setName(res.data.name);
@@ -31,7 +31,7 @@ const Explore = () => {
   },[navigate])
   const isLoggedIn = localStorage.getItem('userID')
 useEffect(()=>{
-  axios.get('http://localhost:8080/person/' +isLoggedIn)
+  axios.get('https://skillsbridge-backend-pysy.onrender.com/person/' +isLoggedIn)
   .then((res: any)=>{
     setUser(res.data)
   })
@@ -39,7 +39,7 @@ useEffect(()=>{
 })
 
 useEffect(()=>{
-  axios.get('http://localhost:8080/fetch-skills')
+  axios.get('https://skillsbridge-backend-pysy.onrender.com/fetch-skills')
   .then((res: any)=>{
     setData(res.data)
   })
@@ -112,7 +112,7 @@ useEffect(()=>{
               }}
               >
                 <div>
-                  <img src={`http://localhost:8080/uploads/${data.image}`} alt="" className="lg:w-90 lg:h-43 w-full rounded-2xl"/>
+                  <img src={`https://skillsbridge-backend-pysy.onrender.com/uploads/${data.image}`} alt="" className="lg:w-90 lg:h-43 w-full rounded-2xl"/>
                 </div>
                 <div className="ml-4">
                   <h1 className="text-3xl">{data.category_name}</h1>

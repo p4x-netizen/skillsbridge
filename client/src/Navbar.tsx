@@ -12,14 +12,14 @@ const Navbar = () => {
   const navigate = useNavigate();
  const isLoggedIn = localStorage.getItem('userID');
  useEffect(()=>{
-  axios.get('http://localhost:8080/person/' +isLoggedIn)
+  axios.get('https://skillsbridge-backend-pysy.onrender.com/person/' +isLoggedIn)
   .then((res: any)=>{
     setUser(res.data[0])
   })
   .catch((err: any)=>console.log(err))
 })
   useEffect(()=>{
-    axios.get('http://localhost:8080/')
+    axios.get('https://skillsbridge-backend-pysy.onrender.com/')
     .then((res: any)=>{
       if(res.data.valid){
         setName(name)
@@ -28,7 +28,7 @@ const Navbar = () => {
     .catch((err: any)=>console.log(err))
   })
   const handleLogout = ()=>{
-    axios.post('http://localhost:8080/logout')
+    axios.post('https://skillsbridge-backend-pysy.onrender.com/logout')
     .then((res: any)=>{
       setUser(null);
       localStorage.removeItem('userID')
