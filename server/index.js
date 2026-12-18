@@ -16,7 +16,7 @@ const app = express();
 const PORT = process.env.PORT || 8080;
 
 app.use(cors({
-    origin: "https://skillsbridge-frontend-g3c2.onrender.com",
+    origin: "https://skillsbridge-web.onrender.com",
     methods: ["GET", "POST", "PUT", "DELETE"],
     credentials: true
 }))
