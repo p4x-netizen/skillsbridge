@@ -188,7 +188,7 @@ app.post('/skills', upload.single('image'), (req,res)=>{
         req.body.email,
         req.body.location,
         req.body.status,
-        ''
+        req.body.skill_id || 0
     ]
     db.query(sql, values, (err,data)=>{
         if(err){
