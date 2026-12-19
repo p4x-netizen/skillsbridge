@@ -105,7 +105,7 @@ const Home = () => {
           <div>
             <h1 className='flex gap-2 mt-4'><img src={apple_icon} alt="" width={20} height={20}/><span className='text-green-800'>FAQ</span></h1>
             <h1 className='text-6xl font-semibold'>Questions <br /> before you start.</h1>
-            <h1 className='flex text-slate-600 gap-2'>Something else? <button className='border-b border-b-green-800 text-green-800' onClick={()=>{alert("contactPhone: 0796884110 OR Email: hussein604@gmail.com")}}>Ask Us?</button></h1>
+            <h1 className='flex text-slate-600 gap-2'>Something else? <a href="tel:+254796884110"><button className='border-b border-b-green-800 text-green-800'>Ask Us?</button></a></h1>
           </div>
           <div className='lg:mt-0 mt-8'>
             <hr className='text-xl text-slate-400'/>
